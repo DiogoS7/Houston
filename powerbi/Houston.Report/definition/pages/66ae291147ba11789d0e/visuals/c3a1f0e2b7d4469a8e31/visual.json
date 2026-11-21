@@ -1,5 +1,6 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "c3a1f0e2b7d4469a8e31",
   "position": {
     "x": 960,
     "y": 300,
@@ -26,7 +27,8 @@
                 }
               },
               "queryRef": "hou_certification.Vendor",
-              "nativeQueryRef": "Vendor"
+              "nativeQueryRef": "Vendor",
+              "active": true
             }
           ]
         },
@@ -324,6 +326,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "name": "c3a1f0e2b7d4469a8e31"
+  }
 }

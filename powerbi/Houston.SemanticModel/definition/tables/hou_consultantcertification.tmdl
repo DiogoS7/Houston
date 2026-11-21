@@ -87,30 +87,36 @@ table hou_consultantcertification
 
 	column 'Target Date'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 82131124-5577-5dae-92c0-c8bcfcf9fc83
 		summarizeBy: none
 		sourceColumn: Target Date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Achieved Date'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 5c477cba-6435-502b-bbad-d32c0388d638
 		summarizeBy: none
 		sourceColumn: Achieved Date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Expiry Date'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 23b3b987-9d9f-5ecf-9348-f8dc9b43af8f
 		summarizeBy: none
 		sourceColumn: Expiry Date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Verified
 		dataType: string
@@ -170,3 +176,4 @@ table hou_consultantcertification
 				    Result
 
 	annotation PBI_ResultType = Table
+

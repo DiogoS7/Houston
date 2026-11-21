@@ -19,12 +19,14 @@ table hou_timesheet
 
 	column 'Week Start'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 6eed0d26-590f-5d9e-8737-a9a021202462
 		summarizeBy: none
 		sourceColumn: Week Start
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Approval Status'
 		dataType: string
@@ -84,3 +86,4 @@ table hou_timesheet
 				    Result
 
 	annotation PBI_ResultType = Table
+

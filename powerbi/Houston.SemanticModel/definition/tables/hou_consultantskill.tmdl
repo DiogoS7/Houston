@@ -39,12 +39,14 @@ table hou_consultantskill
 
 	column 'Last Used'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 4b6ee962-6524-5d22-83ab-ae14f81620b5
 		summarizeBy: none
 		sourceColumn: Last Used
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column hou_consultant
 		dataType: string
@@ -96,3 +98,4 @@ table hou_consultantskill
 				    Result
 
 	annotation PBI_ResultType = Table
+

@@ -26,7 +26,7 @@
                 }
               },
               "queryRef": "hou_consultant.Name",
-              "nativeQueryRef": "Name",
+              "nativeQueryRef": "Consultant",
               "displayName": "Consultant"
             },
             {
@@ -41,7 +41,7 @@
                 }
               },
               "queryRef": "hou_certification.Name",
-              "nativeQueryRef": "Name",
+              "nativeQueryRef": "Certification",
               "displayName": "Certification"
             },
             {

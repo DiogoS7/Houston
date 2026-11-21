@@ -57,12 +57,14 @@ table hou_timeentry
 
 	column Date
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: f7110708-f041-5d94-b6fd-7fc91eb2588f
 		summarizeBy: none
 		sourceColumn: Date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Hours
 		dataType: double
@@ -131,3 +133,4 @@ table hou_timeentry
 				    Result
 
 	annotation PBI_ResultType = Table
+

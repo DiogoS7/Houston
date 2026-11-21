@@ -19,21 +19,25 @@ table hou_engagement
 
 	column 'Start Date'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: 246c95b6-0802-5e93-a5ed-67857eceeec9
 		summarizeBy: none
 		sourceColumn: Start Date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'End Date'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: e6a2dadc-bc4f-5d76-8b3e-90c4f1a97a7b
 		summarizeBy: none
 		sourceColumn: End Date
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column 'Engagement Status'
 		dataType: string
@@ -84,3 +88,4 @@ table hou_engagement
 				    Result
 
 	annotation PBI_ResultType = Table
+

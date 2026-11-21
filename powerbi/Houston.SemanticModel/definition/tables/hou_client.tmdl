@@ -49,3 +49,4 @@ table hou_client
 				    Result
 
 	annotation PBI_ResultType = Table
+

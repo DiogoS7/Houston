@@ -83,3 +83,4 @@ table hou_certification
 				    Result
 
 	annotation PBI_ResultType = Table
+

@@ -41,3 +41,4 @@ table hou_skill
 				    Result
 
 	annotation PBI_ResultType = Table
+

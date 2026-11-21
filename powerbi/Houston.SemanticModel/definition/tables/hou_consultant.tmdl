@@ -68,12 +68,14 @@ table hou_consultant
 
 	column 'Skills Reviewed'
 		dataType: dateTime
-		formatString: dd/mm/yyyy
+		formatString: Long Date
 		lineageTag: b4820ecd-7147-5eda-82c7-5f79dafc365f
 		summarizeBy: none
 		sourceColumn: Skills Reviewed
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	partition hou_consultant = m
 		mode: import
@@ -92,3 +94,4 @@ table hou_consultant
 				    Result
 
 	annotation PBI_ResultType = Table
+
