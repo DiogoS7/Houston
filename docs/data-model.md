@@ -42,7 +42,7 @@ Every Dataverse table needs a primary name column. For Consultant Skill, Engagem
 | Column | Type | Notes |
 |---|---|---|
 | hou_name | Text | Primary column |
-| hou_industry | Choice | Banking, Insurance, Retail, Public Sector, Utilities |
+| hou_industry | Choice | Banking, Insurance, Retail, Public Sector, Utilities, Life Sciences |
 | hou_country | Text | |
 
 ### Engagement (`hou_engagement`)

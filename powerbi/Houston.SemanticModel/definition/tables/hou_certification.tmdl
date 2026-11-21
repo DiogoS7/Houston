@@ -1,0 +1,85 @@
+table hou_certification
+	lineageTag: 88f5b23b-d440-59b7-b7e9-3cf27d3a4023
+
+	column Certification
+		dataType: string
+		lineageTag: e2290e21-432a-5b0f-9083-9e716bb53bf8
+		summarizeBy: none
+		sourceColumn: Certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 33686f3a-50fd-55a6-8eaa-6f260b18887f
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Code
+		dataType: string
+		lineageTag: f1db5cc9-10f2-5619-9f3c-97369b90a546
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vendor
+		dataType: string
+		lineageTag: 29eef97e-a69c-53f9-8acd-6cd3c95223a0
+		summarizeBy: none
+		sourceColumn: Vendor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certification Level'
+		dataType: string
+		lineageTag: f4b29837-8a68-5f70-9fe4-496102e3d1da
+		summarizeBy: none
+		sourceColumn: Certification Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Validity (months)'
+		dataType: int64
+		formatString: 0
+		lineageTag: ebb2457e-c093-50e9-a905-5b083a06fe8e
+		summarizeBy: none
+		sourceColumn: Validity (months)
+
+		annotation SummarizationSetBy = Automatic
+
+	column hou_skill
+		dataType: string
+		lineageTag: c2581527-5712-501e-9bd1-9a32b50be7e1
+		summarizeBy: none
+		sourceColumn: hou_skill
+
+		annotation SummarizationSetBy = Automatic
+
+	column Skill
+		dataType: string
+		lineageTag: d26e0959-888a-5189-8f02-c45d9f695bcd
+		summarizeBy: none
+		sourceColumn: Skill
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hou_certification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com", [RelativePath = "DiogoS7/Houston/main/data/certifications.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Dup1 = Table.DuplicateColumn(Blanks, "hou_name", "Certification_key"),
+				    Dup2 = Table.DuplicateColumn(Dup1, "hou_skill", "hou_skill_key"),
+				    Renamed = Table.RenameColumns(Dup2, {{"hou_name", "Name"}, {"hou_code", "Code"}, {"hou_vendor", "Vendor"}, {"hou_level", "Certification Level"}, {"hou_validitymonths", "Validity (months)"}, {"hou_skill", "Skill"}}),
+				    Keys = Table.RenameColumns(Renamed, {{"Certification_key", "Certification"}, {"hou_skill_key", "hou_skill"}}),
+				    Typed = Table.TransformColumnTypes(Keys, {{"Certification", type text}, {"Name", type text}, {"Code", type text}, {"Vendor", type text}, {"Certification Level", type text}, {"Validity (months)", Int64.Type}, {"hou_skill", type text}, {"Skill", type text}}, "en-US"),
+				    Result = Table.SelectColumns(Typed, {"Certification", "Name", "Code", "Vendor", "Certification Level", "Validity (months)", "hou_skill", "Skill"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

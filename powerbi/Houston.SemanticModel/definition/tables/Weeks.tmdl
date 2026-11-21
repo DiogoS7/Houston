@@ -4,23 +4,18 @@ table Weeks
 	column Value
 		formatString: 0
 		lineageTag: 0f7d557b-811b-4332-be8a-3f06263980de
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Value]
 
 		annotation SummarizationSetBy = Automatic
 
 	column 'Week Start'
-		formatString: General Date
+		formatString: dd/mm/yyyy
 		lineageTag: f03bf1d7-70b2-4b19-8b4f-449e920b4814
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Week Start]
-
-		variation Variation
-			isDefault
-			relationship: 8eb163f1-5950-43a9-bace-36e351d23b6f
-			defaultHierarchy: LocalDateTable_f3fb5c52-f90e-4758-8373-2e0a3309a780.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -36,8 +31,9 @@ table Weeks
 	partition Weeks = calculated
 		mode: import
 		source =
-				
-				VAR StartWeek = TODAY() - WEEKDAY(TODAY(), 2) + 1
+				-- 8 weeks from the Monday of the demo data's as-of date (hou_timeentry[As Of Date])
+				VAR AsOf = DATE(2026, 10, 12)
+				VAR StartWeek = AsOf - WEEKDAY(AsOf, 2) + 1
 				RETURN
 				    ADDCOLUMNS(
 				        GENERATESERIES(0, 7, 1),
@@ -46,4 +42,3 @@ table Weeks
 				    )
 
 	annotation PBI_Id = 9df2ef57e2684563a6e585eeed19f0c9
-

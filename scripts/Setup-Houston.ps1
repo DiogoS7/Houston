@@ -156,7 +156,7 @@ $Tables = @(
 # Columns: table, schema suffix, label, type, extra
 $Choices = @{
   'skill.category'      = @('Technical', 'Functional', 'Platform')
-  'client.industry'     = @('Banking', 'Insurance', 'Retail', 'Public Sector', 'Utilities')
+  'client.industry'     = @('Banking', 'Insurance', 'Retail', 'Public Sector', 'Utilities', 'Life Sciences')
   'consultant.grade'    = @('Analyst', 'Consultant', 'Senior Consultant', 'Manager')
   'consultant.practice' = @('Power Platform', 'Salesforce', 'Data & AI', 'Business Analysis')
   'engagement.status'   = @('Pipeline', 'Active', 'Closed')

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "position": {
+    "x": 40,
+    "y": 680,
+    "z": 3000,
+    "height": 370,
+    "width": 1840,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hou_consultant"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "hou_consultant.Name",
+              "nativeQueryRef": "Name",
+              "displayName": "Consultant"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hou_certification"
+                    }
+                  },
+                  "Property": "Name"
+                }
+              },
+              "queryRef": "hou_certification.Name",
+              "nativeQueryRef": "Name",
+              "displayName": "Certification"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hou_certification"
+                    }
+                  },
+                  "Property": "Vendor"
+                }
+              },
+              "queryRef": "hou_certification.Vendor",
+              "nativeQueryRef": "Vendor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hou_consultantcertification"
+                    }
+                  },
+                  "Property": "Expires On"
+                }
+              },
+              "queryRef": "hou_consultantcertification.Expires On",
+              "nativeQueryRef": "Expires On",
+              "displayName": "Expires on"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hou_consultantcertification"
+                    }
+                  },
+                  "Property": "Days to Expiry"
+                }
+              },
+              "queryRef": "hou_consultantcertification.Days to Expiry",
+              "nativeQueryRef": "Days to Expiry",
+              "displayName": "Days left"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hou_consultantcertification"
+                  }
+                },
+                "Property": "Days to Expiry"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expired or expiring in the next 60 days (negative = already expired)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "name": "c3a1f0e2b7d4469a8e40"
+}

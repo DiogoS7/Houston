@@ -1,0 +1,172 @@
+table hou_consultantcertification
+	lineageTag: 7b9685db-c7c3-532a-820e-3ed59f2aa33e
+
+	measure Certifications = ```
+			        CALCULATE(COUNTROWS(hou_consultantcertification),
+			            hou_consultantcertification[Certification Status] = "Passed")
+			```
+		formatString: 0
+		lineageTag: ee6f5086-dcec-5da4-bcc7-401f6b3628cc
+
+	measure 'Certification Records' = ```
+			        COUNTROWS(hou_consultantcertification)
+			```
+		formatString: 0
+		lineageTag: 2b6016fe-4470-5221-968b-52ca5a9a2416
+
+	measure 'Certified Consultants' = ```
+			        CALCULATE(DISTINCTCOUNT(hou_consultantcertification[Consultant]),
+			            hou_consultantcertification[Certification Status] = "Passed")
+			```
+		formatString: 0
+		lineageTag: 1c89a6be-3309-5c98-9042-da8d6974ef45
+
+	measure 'Certification Coverage %' = ```
+			        DIVIDE([Certified Consultants] + 0, COUNTROWS(hou_consultant))
+			```
+		formatString: 0%
+		lineageTag: 3905e33f-485a-5f7b-a234-9b7a64c5991e
+
+	measure 'In Pipeline' = ```
+			        CALCULATE(COUNTROWS(hou_consultantcertification),
+			            hou_consultantcertification[Certification Status] IN {"Planned", "In progress"}) + 0
+			```
+		formatString: 0
+		lineageTag: 1bc31382-1108-5718-b37d-1750ee0f60ee
+
+	measure 'Awaiting Verification' = ```
+			        CALCULATE(COUNTROWS(hou_consultantcertification),
+			            hou_consultantcertification[Certification Status] = "Passed",
+			            hou_consultantcertification[Verified] = "No") + 0
+			```
+		formatString: 0
+		lineageTag: 29a60035-876c-5e99-b30a-935647259969
+
+	measure 'Expiring in 60 Days' = ```
+			        VAR asOf = [As Of Date]
+			        RETURN CALCULATE(COUNTROWS(hou_consultantcertification),
+			            hou_consultantcertification[Certification Status] = "Passed",
+			            hou_consultantcertification[Expiry Date] >= asOf,
+			            hou_consultantcertification[Expiry Date] <= asOf + 60) + 0
+			```
+		formatString: 0
+		lineageTag: 08f5beea-ee40-567a-8084-207503ad4d7f
+
+	measure 'Days to Expiry' = ```
+			        -- Expired, or passed and expiring within 60 days; blank otherwise (hides the row)
+			        VAR asOf = [As Of Date]
+			        VAR e = MAX(hou_consultantcertification[Expiry Date])
+			        VAR st = SELECTEDVALUE(hou_consultantcertification[Certification Status])
+			        RETURN IF(NOT ISBLANK(e) && (st = "Expired" || (st = "Passed" && e <= asOf + 60)), INT(e - asOf))
+			```
+		formatString: 0
+		lineageTag: c17cf140-5f46-536c-9724-cb584621f0db
+
+	measure 'Expires On' = ```
+			        IF(NOT ISBLANK([Days to Expiry]), MAX(hou_consultantcertification[Expiry Date]))
+			```
+		formatString: dd mmm yyyy
+		lineageTag: a20d92f1-d6ae-58a6-adee-2ebc8a955c0d
+
+	column 'Consultant Certification'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3685bb5f-40b8-5b74-84da-b8b7a5c7a752
+		summarizeBy: none
+		sourceColumn: Consultant Certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Certification Status'
+		dataType: string
+		lineageTag: 14e9cc5b-02a9-5a36-b726-7e96f7c6c680
+		summarizeBy: none
+		sourceColumn: Certification Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 82131124-5577-5dae-92c0-c8bcfcf9fc83
+		summarizeBy: none
+		sourceColumn: Target Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Achieved Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 5c477cba-6435-502b-bbad-d32c0388d638
+		summarizeBy: none
+		sourceColumn: Achieved Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expiry Date'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 23b3b987-9d9f-5ecf-9348-f8dc9b43af8f
+		summarizeBy: none
+		sourceColumn: Expiry Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Verified
+		dataType: string
+		lineageTag: 28b0fae5-442a-52ad-be17-a48e532a27e4
+		summarizeBy: none
+		sourceColumn: Verified
+
+		annotation SummarizationSetBy = Automatic
+
+	column hou_consultant
+		dataType: string
+		lineageTag: 63ebe401-99de-52e2-9857-e4d53013da0f
+		summarizeBy: none
+		sourceColumn: hou_consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant
+		dataType: string
+		lineageTag: 448faa79-1210-50c9-91b2-d92a67c9bc3a
+		summarizeBy: none
+		sourceColumn: Consultant
+
+		annotation SummarizationSetBy = Automatic
+
+	column hou_certification
+		dataType: string
+		lineageTag: a44d57c9-b558-5757-a220-1d83191ac357
+		summarizeBy: none
+		sourceColumn: hou_certification
+
+		annotation SummarizationSetBy = Automatic
+
+	column Certification
+		dataType: string
+		lineageTag: 14992cc5-7f5f-531f-8cd8-315addd9c9b6
+		summarizeBy: none
+		sourceColumn: Certification
+
+		annotation SummarizationSetBy = Automatic
+
+	partition hou_consultantcertification = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com", [RelativePath = "DiogoS7/Houston/main/data/consultant_certifications.csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.TransformColumns(Promoted, {}, each if _ = "" then null else _),
+				    Dup1 = Table.DuplicateColumn(Blanks, "hou_consultant", "hou_consultant_key"),
+				    Dup2 = Table.DuplicateColumn(Dup1, "hou_certification", "hou_certification_key"),
+				    Renamed = Table.RenameColumns(Dup2, {{"hou_status", "Certification Status"}, {"hou_targetdate", "Target Date"}, {"hou_achieveddate", "Achieved Date"}, {"hou_expirydate", "Expiry Date"}, {"hou_verified", "Verified"}, {"hou_consultant", "Consultant"}, {"hou_certification", "Certification"}}),
+				    Keys = Table.RenameColumns(Renamed, {{"hou_consultant_key", "hou_consultant"}, {"hou_certification_key", "hou_certification"}}),
+				    Typed = Table.TransformColumnTypes(Keys, {{"Certification Status", type text}, {"Target Date", type date}, {"Achieved Date", type date}, {"Expiry Date", type date}, {"Verified", type text}, {"hou_consultant", type text}, {"Consultant", type text}, {"hou_certification", type text}, {"Certification", type text}}, "en-US"),
+				    Indexed = Table.AddIndexColumn(Typed, "Consultant Certification", 1, 1, Int64.Type),
+				    Result = Table.SelectColumns(Indexed, {"Consultant Certification", "Certification Status", "Target Date", "Achieved Date", "Expiry Date", "Verified", "hou_consultant", "Consultant", "hou_certification", "Certification"})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table

@@ -38,35 +38,48 @@ More in [`screenshots/v1.0`](screenshots/v1.0) and the [v1.0 release notes](docs
 - **Power Apps** (canvas app) – the user interface
 - **Microsoft Dataverse** – data model and security
 - **Power Automate** – approvals, reminders and alerts
-- **Power BI** – utilisation, bench forecast and skills analytics, embedded in the app
+- **Power BI** – utilisation, bench forecast, skills and certification analytics, embedded in the app
 - **Power Platform CLI** + **GitHub Actions** – solution source control and CI
 
 ## Repository structure
 
 ```
 ├── assets/          README and portfolio images
-├── data/            Seed data (fictional) for the Dataverse tables
+├── data/            Demo data (fictional): seeds Dataverse and feeds the Power BI report
 ├── docs/            Business analysis: problem statement, user stories, data model, process flows
 │   └── releases/    Release notes per version
 ├── powerbi/         Power BI report as a Power BI Project (.pbip)
 ├── screenshots/     Screenshots per release
-├── scripts/         Setup-Houston.ps1: builds the Dataverse data model and loads the seed data
+├── scripts/         Setup-Houston.ps1 builds the Dataverse data model and loads the demo data
 └── solution/        Unpacked Dataverse solution (source)
 ```
 
-## Getting started
+## About the live demo
 
-1. Get a free [Power Apps Developer Plan](https://powerapps.microsoft.com/developerplan) environment.
-2. Install the [Power Platform Tools](https://marketplace.visualstudio.com/items?itemName=microsoft-IsvExpTools.powerplatform-vscode) extension for VS Code.
-3. Pack and import the solution (tables, app and flows):
+Houston was built in a Microsoft Power Platform developer environment. Microsoft is retiring those environments (suspended on 15 Dec 2026), so this repository is Houston's permanent home: everything needed to explore or rebuild it lives here. The demo data is fictional, uses two clients (Meridian Bank and Solenne Biosciences) and is frozen on 12 Oct 2026, so the reports always read the same.
+
+## Run it yourself
+
+**Explore the analytics, no Power Platform needed.** The Power BI report reads the CSVs in [`data/`](data) straight from GitHub.
+
+1. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) and open `powerbi/Houston.pbip`.
+2. Click **Refresh**. If asked how to connect to `raw.githubusercontent.com`, choose **Anonymous**.
+
+**Rebuild the full app** (Power Apps, Power Automate and Dataverse) in any Power Platform environment, such as a 30-day trial:
+
+1. Build the tables and load the demo data:
    ```
-   pac auth create --environment https://<your-org>.crm4.dynamics.com
-   pac solution pack --zipfile out/Houston.zip --folder solution
-   pac solution import --path out/Houston.zip
+   powershell -ExecutionPolicy Bypass -File scripts\Setup-Houston.ps1 -OrgUrl https://<your-org>.crm4.dynamics.com
    ```
-4. Load the seed data from `data/` (or build everything from scratch with `scripts\Setup-Houston.ps1 -OrgUrl https://<your-org>.crm4.dynamics.com`).
-5. Turn on the three flows in the solution and set the approver in *Houston - Timesheet approval* to a user in your tenant.
-6. Open `powerbi/` in Power BI Desktop and point the Dataverse connection at your environment.
+2. Download the solution zip from the latest [release](https://github.com/DiogoS7/Houston/releases) and import it in **Solutions → Import solution**. It brings the app and the six flows.
+3. Turn on the flows and set the approver in *Houston - Timesheet approval* and *Houston - Certification verification* to a user in your tenant.
+
+To work on the solution source instead, use the [Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction):
+```
+pac auth create --environment https://<your-org>.crm4.dynamics.com
+pac solution pack --zipfile out/Houston.zip --folder solution
+pac solution import --path out/Houston.zip
+```
 
 ## Documentation
 
