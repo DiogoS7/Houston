@@ -10,13 +10,15 @@ A consulting delivery platform built on Microsoft Power Platform. Houston follow
 
 ## Modules
 
-| Module | What it does | Release |
-|---|---|---|
-| **Bench** | Consultant staffing, timesheets and utilisation | v1.0 |
-| **SkillPath** | Skills matrix and certification tracking | v1.1 |
-| **ScopeGuard** | Requirements and change request management | v1.2 |
-| **Hypercare** | Post go-live incident tracking with SLAs | v1.3 |
-| **Cross-module** | Skill-gap alerts, effort per requirement | v2.0 |
+| Module | What it does | Release | Status |
+|---|---|---|---|
+| **Bench** | Consultant staffing, timesheets and utilisation | v1.0 | Released |
+| **SkillPath** | Skills matrix and certification tracking | v1.1 | Partly built, not released |
+| **ScopeGuard** | Requirements and change request management | v1.2 | Roadmap |
+| **Hypercare** | Post go-live incident tracking with SLAs | v1.3 | Roadmap |
+| **Cross-module** | Skill-gap alerts, effort per requirement | v2.0 | Roadmap |
+
+SkillPath has its data model, demo data and a Power BI page in this repo. Its screens and flows are not in a released solution.
 
 All modules share one Dataverse data model: Consultants, Clients, Engagements and Skills.
 
@@ -71,8 +73,8 @@ Houston was built in a Microsoft Power Platform developer environment. Microsoft
    ```
    powershell -ExecutionPolicy Bypass -File scripts\Setup-Houston.ps1 -OrgUrl https://<your-org>.crm4.dynamics.com
    ```
-2. Download the solution zip from the latest [release](https://github.com/DiogoS7/Houston/releases) and import it in **Solutions → Import solution**. It brings the app and the six flows.
-3. Turn on the flows and set the approver in *Houston - Timesheet approval* and *Houston - Certification verification* to a user in your tenant.
+2. Download the solution zip from the latest [release](https://github.com/DiogoS7/Houston/releases) and import it in **Solutions → Import solution**. It brings the v1.0 app and its three flows.
+3. Turn on the flows and set the approver in *Houston - Timesheet approval* to a user in your tenant.
 
 To work on the solution source instead, use the [Power Platform CLI](https://learn.microsoft.com/power-platform/developer/cli/introduction):
 ```
