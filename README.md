@@ -97,4 +97,4 @@ pac solution import --path out/Houston.zip
 
 ## License
 
-[MIT](LICENSE)
+© 2026 Diogo Santos, all rights reserved. You can look at the code and try it, but not reuse it: see [LICENSE](LICENSE).
